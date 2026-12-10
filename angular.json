@@ -67,18 +67,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "training-app:build"
+            "buildTarget": "training-app:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "training-app:build:production"
+              "buildTarget": "training-app:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "training-app:build"
+            "buildTarget": "training-app:build"
           }
         },
         "test": {
