@@ -1,0 +1,13 @@
+<p class="total">Nombre total de participants : <strong>{{ totalParticipants }}</strong></p>
+
+@if (sessions.length) {
+  <ul class="sessions">
+    @for (session of sessions; track session.id) {
+      <li>
+        <app-session-item [session]="session"></app-session-item>
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="vide">Aucune session pour le moment.</p>
+}

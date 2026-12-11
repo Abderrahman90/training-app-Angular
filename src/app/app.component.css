@@ -5,6 +5,7 @@
 
 section {
     width: 100%;
+    min-height: 100vh;
     background-color: #32435b;
 }
 
@@ -24,4 +25,20 @@ section>header .description {
 section>p {
     font-style: italic;
     color: #ffffff;
+}
+nav {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+nav a {
+    color: #c5d0de;
+    text-decoration: none;
+    padding-bottom: 2px;
+}
+
+nav a.actif {
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
 }

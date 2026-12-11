@@ -19,17 +19,20 @@
 - [Structure du projet](#structure-du-projet)
 - [Tests](#tests)
 - [Build et déploiement](#build-et-déploiement)
-- [État du projet](#état-du-projet)
+- [Pistes d'amélioration](#pistes-damélioration)
 - [Historique de la mise à jour](#historique-de-la-mise-à-jour)
 
 ## Aperçu
 
 Projet d'entraînement autour d'Angular, construit pendant une formation « MEAN Stack ». L'application affiche :
 
-- la **liste des sessions de formation** (nom, filière, date, durée, lieu) ;
-- le **nombre de participants** par session ;
-- un **module d'administration** chargé à la demande (lazy loading) ;
+- la **liste des sessions de formation** sous forme de cartes (nom, filière, date, durée, lieu, places restantes) ;
+- l'**inscription** à une session, avec un bouton désactivé automatiquement quand la session est complète ;
+- le **nombre total de participants** ;
+- un **espace d'administration** chargé à la demande (lazy loading) pour ajouter ou supprimer des sessions ;
 - une **page 404** pour les routes inconnues.
+
+Les données sont des exemples en mémoire (`SessionService`) : elles reviennent à leur état initial à chaque rechargement de la page.
 
 ## Stack technique
 
@@ -86,12 +89,18 @@ npx ng generate service nom-du-service
 ```text
 src/
 ├── app/
-│   ├── admin/                 # Module d'administration (lazy loading)
-│   ├── page-not-found/        # Page 404
-│   ├── session-item/          # Carte d'une session de formation
-│   ├── session-item-list/     # Liste des sessions
-│   ├── app.component.*        # Composant racine
-│   └── app.module.ts          # Module principal et routes
+│   ├── admin/                         # Module d'administration (lazy loading)
+│   │   ├── admin.component.*          # Formulaire d'ajout + tableau des sessions
+│   │   ├── admin-routing.module.ts
+│   │   └── admin.module.ts
+│   ├── models/session.ts              # Interface Session
+│   ├── services/session.service.ts    # Données et règles métier (inscription, ajout…)
+│   ├── page-not-found/                # Page 404
+│   ├── session-item/                  # Carte d'une session + bouton d'inscription
+│   ├── session-item-list/             # Liste des sessions et total des participants
+│   ├── inscriptiondisabled.directive.ts  # Désactive le bouton quand c'est complet
+│   ├── app.component.*                # En-tête, navigation et <router-outlet>
+│   └── app.module.ts                  # Module principal et routes
 ├── environments/              # Configuration dev / prod
 ├── index.html
 ├── main.ts                    # Point d'entrée (bootstrap)
@@ -99,7 +108,7 @@ src/
 └── styles.css                 # Styles globaux
 ```
 
-Routes définies dans `app.module.ts` :
+Routes (déclarées dans `app.module.ts`) :
 
 | Chemin | Contenu |
 |---|---|
@@ -116,7 +125,7 @@ Les tests unitaires tournent avec **Vitest** via le builder officiel `@angular/b
 npm test -- --watch=false
 ```
 
-Les specs se trouvent à côté des composants (`*.spec.ts`) et utilisent l'API `describe` / `it` / `expect` ainsi que `TestBed` d'Angular.
+Les specs (service, carte de session, composant racine) se trouvent à côté du code (`*.spec.ts`) et utilisent l'API `describe` / `it` / `expect` ainsi que `TestBed` d'Angular.
 
 ## Build et déploiement
 
@@ -132,16 +141,10 @@ L'application utilise le routage Angular : configure une redirection de toutes l
 /*  /index.html  200
 ```
 
-## État du projet
+## Pistes d'amélioration
 
-> [!NOTE]
-> Les composants `session-item`, `session-item-list`, `page-not-found` et `admin.module` sont pour l'instant des **stubs** : leur version d'origine n'avait jamais été commitée. Chacun porte un commentaire `TODO` en tête de fichier et doit être remplacé par la vraie implémentation.
-
-Pistes d'amélioration :
-
-- [ ] Remplacer les stubs par les vrais composants
-- [ ] Importer `RouterModule.forRoot(appRoutes)` pour activer les routes déjà déclarées
-- [ ] Passer aux composants *standalone*
+- [ ] Brancher `SessionService` sur une vraie API (`HttpClient`) pour conserver les données
+- [ ] Passer aux composants *standalone* et aux signals
 - [ ] Activer le mode `strict` de TypeScript
 
 ## Historique de la mise à jour

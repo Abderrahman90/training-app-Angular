@@ -1,9 +1,12 @@
-// TODO: stub — the original file was never committed to the repository; replace with the real implementation.
-// main.ts bootstraps this module, so it currently wraps AppModule to keep the app running.
 import { NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import { AppModule } from '../app.module';
-import { AppComponent } from '../app.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AdminRoutingModule } from './admin-routing.module';
+import { AdminComponent } from './admin.component';
 
-@NgModule({ imports: [BrowserModule, AppModule], bootstrap: [AppComponent] })
+/** Espace d'administration, chargé à la demande sur /admin. */
+@NgModule({
+  declarations: [AdminComponent],
+  imports: [CommonModule, FormsModule, AdminRoutingModule]
+})
 export class AdminModule {}
