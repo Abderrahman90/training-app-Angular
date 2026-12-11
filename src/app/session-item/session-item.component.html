@@ -1,0 +1,26 @@
+<article class="session">
+  <header>
+    <h2>{{ session.name }}</h2>
+    <span class="track">{{ session.track }}</span>
+  </header>
+
+  <dl>
+    <dt>Date</dt>
+    <dd>{{ session.date | date: 'dd/MM/yyyy' }}</dd>
+    <dt>Durée</dt>
+    <dd>{{ session.duree }} jour{{ session.duree > 1 ? 's' : '' }}</dd>
+    <dt>Lieu</dt>
+    <dd>{{ session.local }}</dd>
+    <dt>Participants</dt>
+    <dd>{{ session.participants }} / {{ session.capacity }}</dd>
+  </dl>
+
+  <footer>
+    <span class="places">
+      {{ isFull ? 'Session complète' : remainingSeats + ' place(s) restante(s)' }}
+    </span>
+    <button type="button" [appInscriptiondisabled]="isFull" (click)="inscrire()">
+      {{ isFull ? 'Complet' : "S'inscrire" }}
+    </button>
+  </footer>
+</article>

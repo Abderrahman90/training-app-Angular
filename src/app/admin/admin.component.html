@@ -1,0 +1,58 @@
+<div class="admin">
+  <h2>Administration des sessions</h2>
+
+  <form #sessionForm="ngForm" (ngSubmit)="ajouter(sessionForm)" class="formulaire">
+    <label>
+      Nom
+      <input name="name" [(ngModel)]="nouvelle.name" required>
+    </label>
+    <label>
+      Filière
+      <input name="track" [(ngModel)]="nouvelle.track" required>
+    </label>
+    <label>
+      Date
+      <input type="date" name="date" [(ngModel)]="nouvelle.date" required>
+    </label>
+    <label>
+      Durée (jours)
+      <input type="number" name="duree" [(ngModel)]="nouvelle.duree" min="1" required>
+    </label>
+    <label>
+      Lieu
+      <input name="local" [(ngModel)]="nouvelle.local" required>
+    </label>
+    <label>
+      Capacité
+      <input type="number" name="capacity" [(ngModel)]="nouvelle.capacity" min="1" required>
+    </label>
+    <button type="submit" [disabled]="sessionForm.invalid">Ajouter la session</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Filière</th>
+        <th>Date</th>
+        <th>Lieu</th>
+        <th>Participants</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (session of sessions; track session.id) {
+        <tr>
+          <td>{{ session.name }}</td>
+          <td>{{ session.track }}</td>
+          <td>{{ session.date | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ session.local }}</td>
+          <td>{{ session.participants }} / {{ session.capacity }}</td>
+          <td><button type="button" class="supprimer" (click)="supprimer(session)">Supprimer</button></td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6">Aucune session.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,9 +1,11 @@
 <section>
     <header>
-        <h1>Liste des sessions de formation </h1>
-        <p class="description"> Suivre les sessions que je veux participer.</p>
+        <h1>Liste des sessions de formation</h1>
+        <p class="description">Suivre les sessions auxquelles je veux participer.</p>
+        <nav>
+            <a routerLink="/list" routerLinkActive="actif">Sessions</a>
+            <a routerLink="/admin" routerLinkActive="actif">Administration</a>
+        </nav>
     </header>
-    <!--  <app-session-item [session]="firstSession" (participantsChange)="nbrParticipantsChange($event)"></app-session-item>
-    <p class="description">Nombre total de participants : {{nbpart}}</p> -->
-    <app-session-item-list></app-session-item-list>
+    <router-outlet></router-outlet>
 </section>
